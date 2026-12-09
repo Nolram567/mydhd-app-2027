@@ -227,14 +227,14 @@
                 const button = document.createElement('button');
                 filterButtons[key] = button;
                 button.type = 'button';
-                button.className = 'marker-filter-btn active';
-                button.setAttribute('aria-pressed', 'true');
+                button.className = 'marker-filter-btn';
                 button.innerHTML = `<span class="marker-filter-dot"></span>${escapeHtml(category.label)}`;
                 button.querySelector('.marker-filter-dot').style.backgroundColor = category.color;
                 button.addEventListener('click', () => {
                     setCategoryVisible(key, layers[key], !marburgMap.hasLayer(layers[key]));
                 });
                 filter.appendChild(button);
+                setCategoryVisible(key, layers[key], category.visible !== false);
             });
         }
 
@@ -245,7 +245,8 @@
                 const categories = data.categories;
                 const layers = {};
                 Object.keys(categories).forEach(key => {
-                    layers[key] = L.layerGroup().addTo(marburgMap);
+                    // Sichtbarkeit beim Laden setzt renderMarkerFilter ("visible": false = standardmäßig ausgeblendet)
+                    layers[key] = L.layerGroup();
                 });
 
                 data.markers.forEach(marker => {

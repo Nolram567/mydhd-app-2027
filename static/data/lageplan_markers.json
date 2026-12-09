@@ -4,10 +4,6 @@
             "label": "Konferenzorte",
             "color": "#88153c"
         },
-        "gastronomie": {
-            "label": "Essen & Trinken",
-            "color": "#e07b00"
-        },
         "unterkunft": {
             "label": "Unterkünfte",
             "color": "#0056b3"
@@ -16,9 +12,15 @@
             "label": "Rahmenprogramm",
             "color": "#2e7d32"
         },
+        "gastronomie": {
+            "label": "Essen & Trinken",
+            "color": "#e07b00",
+            "visible": false
+        },
         "sehenswuerdigkeiten": {
             "label": "Sehenswürdigkeiten",
-            "color": "#6a1b9a"
+            "color": "#6a1b9a",
+            "visible": false
         }
     },
     "markers": [
