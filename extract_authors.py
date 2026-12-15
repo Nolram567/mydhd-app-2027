@@ -85,9 +85,12 @@ def extract_authors_from_html(html_content: str):
         if org_match:
             org_html = org_match.group(1)
             org_clean = htmlmod.unescape(org_html)
-            # Parse affiliations with their sup numbers
-            # Pattern: <sup>N</sup>Affiliation; or just Affiliation (no sup)
+            # Parse affiliations with their numbers:
+            #   DHd 2026: "<sup>1</sup>Uni A; <sup>2</sup>Uni B"
+            #   DHd 2027: "1: Uni A; 2: Uni B" (numbers as plain text)
+            #   or just "Uni A" (single affiliation, no number)
             org_clean = re.sub(r'<sup>\d+</sup>', '|||', org_clean)
+            org_clean = re.sub(r'(?:^|;)\s*\d+:\s*', '|||', org_clean)
             for chunk in org_clean.split('|||'):
                 chunk = chunk.strip().rstrip(';').strip()
                 if chunk:
@@ -140,7 +143,8 @@ def derive_session_id(label: str) -> str:
     """Convert HTML session label to JSON session_id format."""
     if label.startswith('Workshop'):
         return label
-    m = re.match(r'^(Mittwoch|Dienstag|Donnerstag|Freitag),?\s*(\d+(?::\d+)?)\s*:', label)
+    
+    m = re.match(r'^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag),?\s*(\d+(?:[.:][0-9A-Za-z]+)?)\s*:', label)
     if m:
         return f"{m.group(1)} {m.group(2)}"
     m = re.match(r'^([^:]+):', label)
