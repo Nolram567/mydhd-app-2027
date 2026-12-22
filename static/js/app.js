@@ -30,10 +30,10 @@ let currentTimeSlot = null; // null means show all time slots, or a time slot st
 
 // Time slots per day (keyed by date)
 const TIME_SLOTS = {
-    '2026-02-24': ['9:00\u201312:30', '9:00\u201317:30', '14:00\u201317:30', 'ab 18:00'],
-    '2026-02-25': ['9:00\u201310:30', '11:00\u201312:30', '12:30\u201314:00', '14:00\u201315:30', '16:00\u201318:00'],
-    '2026-02-26': ['9:00\u201310:30', '11:00\u201312:30', '12:30\u201314:00', '14:00\u201315:30', '16:00\u201317:30', 'ab 18:00'],
-    '2026-02-27': ['9:00\u201310:30', '11:00\u201312:30', 'ab 14:00']
+    '2027-03-02': ['9:00\u201312:30', '9:00\u201317:30', '14:00\u201317:30', 'ab 18:00'],
+    '2027-03-03': ['9:00\u201310:30', '11:00\u201312:30', '12:30\u201314:00', '14:00\u201315:30', '16:00\u201318:00', 'ab 18:30'],
+    '2027-03-04': ['9:00\u201310:30', '11:00\u201312:30', '14:00\u201315:30', '16:00\u201317:30', 'ab 19:00'],
+    '2027-03-05': ['9:30\u201311:00', '11:30\u201313:00', 'ab 14:00']
 };
 
 // --- Utility: escape HTML to prevent XSS ---
@@ -45,7 +45,7 @@ function escapeHtml(str) {
 
 async function fetchData() {
     try {
-        const response = await fetch('data/dhd2026_programm.json');
+        const response = await fetch('data/dhd2027_programm.json');
         const data = await response.json();
         conferenceData = data;
         buildDayFilterBar();
@@ -78,7 +78,7 @@ function shareSession(title, time, location, anchor) {
     const textParts = [title];
     if (time) textParts.push(time);
     if (location) textParts.push(location);
-    const text = textParts.join(' – ') + ' #DHd2026';
+    const text = textParts.join(' – ') + ' #DHd2027';
 
     if (navigator.share) {
         navigator.share({ title, text, url }).catch(() => {});
@@ -206,7 +206,7 @@ function parseTime(str) {
 }
 
 // Days where time filters should use exact match instead of overlap
-const EXACT_MATCH_DAYS = new Set(['2026-02-24']);
+const EXACT_MATCH_DAYS = new Set(['2027-03-02']);
 
 function sessionMatchesTimeSlot(session, slot, dayDate) {
     if (!slot) return true;

@@ -115,10 +115,11 @@ def derive_session_id(label: str) -> str:
     if label.startswith('Workshop'):
         return label
 
-    # Pattern: "Day, N:M: ..." or "Day N:M: ..."
-    # e.g. "Mittwoch, 1:3: Mittwoch, 1:3 – Forschungsdatenstandards"
-    # We want "Mittwoch 1:3"
-    m = re.match(r'^(Mittwoch|Dienstag|Donnerstag|Freitag),?\s*(\d+(?::\d+)?)\s*:', label)
+    # Pattern: "Day, N:M: ..." (DHd 2026) or "Day N.M: ..." (DHd 2027)
+    # e.g. "Mittwoch, 1:3: Mittwoch, 1:3 – Forschungsdatenstandards" -> "Mittwoch 1:3"
+    #      "Mittwoch 1.1: Infrastruktur" -> "Mittwoch 1.1"
+    #      "Mittwoch 1.P: Panel 1"       -> "Mittwoch 1.P"
+    m = re.match(r'^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag),?\s*(\d+(?:[.:][0-9A-Za-z]+)?)\s*:', label)
     if m:
         return f"{m.group(1)} {m.group(2)}"
 
