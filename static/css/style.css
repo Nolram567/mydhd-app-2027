@@ -251,6 +251,11 @@ body {
     font-size: 0.8rem;
     font-weight: 600;
     color: #2196f3;
+    margin-left: max(12px, calc(50% - 150px));
+    margin-right: auto;
+    white-space: nowrap;
+    min-width: 6.5rem;
+    text-align: center;
 }
 
 .session-type {
@@ -1204,4 +1209,11 @@ a.menu-item {
 
 ul li {
   list-style-position: inside;
+}
+
+@media (max-width: 420px) {
+    .session-card[data-type="Doctoral Consortium"] .session-type {
+        width: min-content;
+        text-align: right;
+    }
 }
