@@ -145,6 +145,19 @@ function buildDayFilterBar() {
     bar.innerHTML = '';
     if (!conferenceData) return;
 
+    // Show all days
+    const allBtn = document.createElement('button');
+    allBtn.className = 'day-btn' + (currentDay === null ? ' active' : '');
+    allBtn.textContent = 'Alle';
+    allBtn.addEventListener('click', () => {
+        currentDay = null;
+        currentTimeSlot = null;
+        buildDayFilterBar();
+        buildTimeFilterBar();
+        render();
+    });
+    bar.appendChild(allBtn);
+
     conferenceData.days.forEach((day, idx) => {
         const btn = document.createElement('button');
         btn.className = 'day-btn' + (currentDay === idx ? ' active' : '');
